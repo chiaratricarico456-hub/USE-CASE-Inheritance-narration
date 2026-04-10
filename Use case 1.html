@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pianificazione Successoria</title>
+<style>
+* {
+  --border-radius-lg: 16px;
+  --border-radius-md: 12px;
+  --color-text-primary: #1a1a18;
+  --color-text-secondary: #5F5E5A;
+  --color-text-tertiary: #888780;
+  --color-background-primary: #ffffff;
+  --color-background-secondary: #f4eee8;
+  --color-border-tertiary: rgba(0,0,0,0.12);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ffffff;font-family:var(--font-sans);color:var(--color-text-primary)}
+.blocco-bianco{background:#f4eee8;padding:1rem;border-radius:12px}
+.wrap{padding:2rem 1.5rem;max-width:820px;margin:0 auto}
+.lbl{font-size:11px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:.4rem}
+.card{background:#fff;border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem 1.5rem;margin-bottom:1rem}
+.mcard{background:#fff;border-radius:var(--border-radius-md);padding:1rem}
+.mval{font-size:22px;font-weight:500;color:var(--color-text-primary)}
+.mlbl{font-size:12px;color:var(--color-text-secondary);margin-bottom:3px}
+.msub{font-size:12px;color:var(--color-text-tertiary);margin-top:2px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:1rem}
+.prose{font-size:14px;color:var(--color-text-secondary);line-height:1.7;margin-bottom:1rem}
+.prose strong{font-weight:500;color:var(--color-text-primary)}
+.divider{border:none;border-top:.5px solid var(--color-border-tertiary);margin:1.75rem 0}
+.row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:.5px solid var(--color-border-tertiary)}
+.row:last-child{border-bottom:none}
+.rname{font-size:13px;font-weight:500;color:var(--color-text-primary);min-width:130px}
+.barw{flex:1;background:#e8e4de;border-radius:4px;height:7px;overflow:hidden}
+.barf{height:100%;border-radius:4px}
+.rval{font-size:13px;color:var(--color-text-secondary);min-width:96px;text-align:right}
+.rpill{font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px;min-width:52px;text-align:center}
+.pill-n{background:#F1EFE8;color:#5F5E5A}
+.pill-g{background:#EAF3DE;color:#3B6D11}
+.pill-p{background:#EEEDFE;color:#534AB7}
+.irow{display:flex;gap:10px;padding:9px 0;border-bottom:.5px solid var(--color-border-tertiary)}
+.irow:last-child{border-bottom:none}
+.dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.iname{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.isub{font-size:12px;color:var(--color-text-secondary);margin-top:2px;line-height:1.5}
+.tag{font-size:11px;font-weight:500;padding:2px 7px;border-radius:4px;display:inline-block}
+.tg-r{background:#FCEBEB;color:#A32D2D}
+.tg-g{background:#EAF3DE;color:#3B6D11}
+.tg-p{background:#EEEDFE;color:#534AB7}
+.tg-b{background:#E6F1FB;color:#185FA5}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:1rem 0}
+.vbad{background:#FCEBEB;border:.5px solid #F7C1C1;border-radius:var(--border-radius-md);padding:1rem}
+.vgood{background:#EAF3DE;border:.5px solid #C0DD97;border-radius:var(--border-radius-md);padding:1rem}
+.vtit{font-size:12px;font-weight:500;margin-bottom:8px}
+.vtit-r{color:#A32D2D}
+.vtit-g{color:#3B6D11}
+.vi{font-size:13px;line-height:1.5;margin-bottom:5px}
+.vi-r{color:#791F1F}
+.vi-g{color:#27500A}
+.quote{border-left:3px solid #378ADD;padding:.75rem 1rem;margin:1rem 0;font-size:15px;font-weight:500;color:var(--color-text-primary);line-height:1.55}
+.bitem{display:flex;gap:10px;align-items:flex-start;margin-bottom:.75rem}
+.bicon{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0;background:#EAF3DE;color:#3B6D11}
+.btext{font-size:14px;color:var(--color-text-primary);line-height:1.6;padding-top:3px}
+.sec-badge{display:inline-flex;align-items:center;gap:7px;margin-bottom:1rem}
+.sec-num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+.sn-b{background:#E6F1FB;color:#185FA5}
+.sn-g{background:#EAF3DE;color:#3B6D11}
+.sec-title{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.warn-box{background:#FAEEDA;border:.5px solid #FAC775;border-radius:var(--border-radius-md);padding:.9rem 1.1rem;margin:1rem 0}
+.warn-title{font-size:13px;font-weight:500;color:#633806;margin-bottom:4px}
+.warn-text{font-size:13px;color:#854F0B;line-height:1.6}
+.comp-bar-wrap{margin:1rem 0}
+.comp-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.comp-label{font-size:12px;color:var(--color-text-secondary);min-width:130px}
+.comp-bar-outer{flex:1;background:#e8e4de;border-radius:4px;height:18px;overflow:hidden;position:relative}
+.comp-bar-inner{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px}
+.comp-bar-text{font-size:11px;font-weight:500;color:#fff;white-space:nowrap}
+.comp-pct{font-size:12px;font-weight:500;min-width:40px;text-align:right}
+.frag-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:1rem 0}
+.frag-card{background:#fff;border:.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:.8rem 1rem}
+.frag-name{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px}
+.frag-row{display:flex;justify-content:space-between;font-size:11px;color:var(--color-text-secondary);padding:2px 0}
+.frag-val{font-weight:500;color:var(--color-text-primary)}
+.highlight-box{background:#E6F1FB;border:.5px solid #B5D4F4;border-radius:var(--border-radius-md);padding:.9rem 1.1rem;margin:1rem 0}
+.highlight-title{font-size:13px;font-weight:500;color:#185FA5;margin-bottom:4px}
+.highlight-text{font-size:13px;color:#0C447C;line-height:1.6}
+.delta-table{width:100%;font-size:13px;border-collapse:collapse;margin:.75rem 0}
+.delta-table td{padding:6px 8px;border-bottom:.5px solid var(--color-border-tertiary)}
+.delta-table tr:last-child td{border-bottom:none}
+.delta-table .td-name{color:var(--color-text-primary);font-weight:500}
+.delta-table .td-num{text-align:right;color:var(--color-text-secondary)}
+.delta-table .td-delta{text-align:right;font-weight:500}
+.delta-neg{color:#A32D2D}
+.delta-pos{color:#3B6D11}
+
+/* data table */
+.dt{width:100%;font-size:13px;border-collapse:collapse;margin:.75rem 0}
+.dt thead tr{border-bottom:.5px solid var(--color-border-tertiary)}
+.dt thead td,.dt thead th{font-size:11px;color:var(--color-text-tertiary);font-weight:500;padding:4px 8px;text-align:left}
+.dt thead th.r,.dt thead td.r{text-align:right}
+.dt tbody td{padding:7px 8px;border-bottom:.5px solid var(--color-border-tertiary);color:var(--color-text-secondary)}
+.dt tbody tr:last-child td{border-bottom:none}
+.dt tbody td.r{text-align:right}
+.dt tbody td.strong{font-weight:500;color:var(--color-text-primary)}
+.dt tfoot td{padding:7px 8px;font-weight:500;color:var(--color-text-primary);border-top:.5px solid var(--color-border-tertiary)}
+.dt tfoot td.r{text-align:right}
+
+.attn-item{display:flex;gap:12px;padding:10px 0;border-bottom:.5px solid var(--color-border-tertiary)}
+.attn-item:last-child{border-bottom:none}
+.attn-num{width:22px;height:22px;border-radius:50%;background:#FAEEDA;color:#633806;font-size:11px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.attn-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.attn-text{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="lbl">Pianificazione successoria</p>
+<h1 style="font-size:26px;font-weight:500;line-height:1.35;margin-bottom:.6rem">Il valore di decidere oggi, per proteggere domani</h1>
+<p class="prose" style="font-size:15px;margin-bottom:2rem">Un patrimonio di circa <strong>3,32 milioni</strong> di euro, senza pianificazione, rischia di arrivare agli eredi in modo <strong>frammentato</strong> e <strong>difficile da gestire</strong>. La <strong>pianificazione successoria</strong> garantisce un <strong>passaggio generazionale ordinato</strong> , <strong>equilibrato</strong> e <strong>coerente con le volontà del cliente</strong> .</p>
+
+<hr class="divider">
+
+<!-- SEZIONE 1: Chi sono gli eredi -->
+<div class="sec-badge"><div class="sec-num sn-b">1</div><div class="sec-title">Chi sono gli eredi</div></div>
+
+<p class="prose">Il nucleo familiare del cliente è composto da <strong>coniuge</strong> e <strong>due figli</strong> — i tre eredi legittimi, ciascuno titolare di una <strong>quota di riserva pari al 25% del patrimonio</strong>. A questi si aggiunge una <strong>quarta persona</strong>, <strong>esterna al nucleo familiare</strong>, che il cliente desidera tutelare. Questa persona non ha diritti successori di legge: senza una pianificazione, la sua posizione resterebbe affidata alla sola donazione già effettuata, pari al 3% del patrimonio complessivo.</p>
+
+<div class="grid4 blocco-bianco">
+  <div class="mcard"><div class="mlbl">Eredi legittimari</div><div class="mval">3</div><div class="msub">coniuge e due figli</div></div>
+  <div class="mcard"><div class="mlbl">Quota di riserva ciascuno</div><div class="mval">25%</div><div class="msub">minimo garantito per legge</div></div>
+  <div class="mcard"><div class="mlbl">Soggetto esterno</div><div class="mval">1</div><div class="msub">senza alcun diritto successorio</div></div>
+</div>
+
+<hr class="divider">
+
+<!-- SEZIONE 2: Come è composto il patrimonio -->
+<div class="sec-badge"><div class="sec-num sn-b">2</div><div class="sec-title">Com'è composto il patrimonio</div></div>
+
+<p class="prose">L' <strong>asse ereditario netto</strong> ammonta a <strong>€ 3.324.965</strong>, senza debiti residui. La sua <strong>composizione</strong> merita attenzione: quasi la metà del valore totale — il <strong>43,4%</strong> — è concentrata in <strong>immobili</strong>. Si tratta di beni che per loro natura non si possono dividere: non è possibile cederne una frazione senza perdere il controllo dell'intero bene o doversi accordare con tutti gli altri comproprietari. Quanto più è alto il peso degli immobili, tanto più la pianificazione diventa lo strumento che impedisce a questi beni di arrivare agli eredi in modo frammentato e non godibile.</p>
+
+<div class="card" style="background-color:#f4eee8;margin-bottom:1rem">
+  <div class="lbl" style="margin-bottom:1rem">Composizione del patrimonio — € 3.324.965</div>
+  <div class="comp-bar-wrap">
+    <div class="comp-row">
+      <div class="comp-label">Attività finanziarie</div>
+      <div class="comp-bar-outer"><div class="comp-bar-inner" style="width:47.5%;background:#378ADD"><span class="comp-bar-text">€ 1.580.782</span></div></div>
+      <div class="comp-pct" style="color:#185FA5">47,5%</div>
+    </div>
+    <div class="comp-row">
+      <div class="comp-label">Immobili</div>
+      <div class="comp-bar-outer"><div class="comp-bar-inner" style="width:43.4%;background:#1D9E75"><span class="comp-bar-text">€ 1.444.065</span></div></div>
+      <div class="comp-pct" style="color:#0F6E56">43,4%</div>
+    </div>
+    <div class="comp-row">
+      <div class="comp-label">Polizza (premi in asse)</div>
+      <div class="comp-bar-outer"><div class="comp-bar-inner" style="width:6%;background:#7F77DD"><span class="comp-bar-text">€ 200.000</span></div></div>
+      <div class="comp-pct" style="color:#534AB7">6,0%</div>
+    </div>
+    <div class="comp-row">
+      <div class="comp-label">Donazione pregressa</div>
+      <div class="comp-bar-outer"><div class="comp-bar-inner" style="width:3%;background:#EF9F27"><span class="comp-bar-text">€ 100.118</span></div></div>
+      <div class="comp-pct" style="color:#BA7517">3,0%</div>
+    </div>
+  </div>
+  <table class="dt" style="margin-top:1rem">
+    <thead><tr><th>Componente</th><th class="r">Valore</th><th class="r">Peso</th></tr></thead>
+    <tbody>
+      <tr><td class="strong">Attività finanziarie</td><td class="r">€ 1.580.782</td><td class="r">47,5%</td></tr>
+      <tr><td class="strong">Immobili <span style="font-weight:400;color:var(--color-text-tertiary)">(4 unità, interamente intestate al cliente)</span></td><td class="r">€ 1.444.065</td><td class="r">43,4%</td></tr>
+      <tr><td class="strong">Polizza <span style="font-weight:400;color:var(--color-text-tertiary)">(premi in asse ereditario)</span></td><td class="r">€ 200.000</td><td class="r">6,0%</td></tr>
+      <tr><td class="strong">Donazione già effettuata <span style="font-weight:400;color:var(--color-text-tertiary)">(al soggetto esterno)</span></td><td class="r">€ 100.118</td><td class="r">3,0%</td></tr>
+    </tbody>
+    <tfoot><tr><td>Totale netto</td><td class="r">€ 3.324.965</td><td class="r">100%</td></tr></tfoot>
+  </table>
+</div>
+
+<hr class="divider">
+
+<!-- SEZIONE 3: I punti di attenzione -->
+<div class="sec-badge"><div class="sec-num sn-b">3</div><div class="sec-title">I punti di attenzione</div></div>
+
+<p class="prose">Un patrimonio di questa dimensione, senza pianificazione, presenta <strong>tre vulnerabilità</strong>.</p>
+
+<div class="card" style="background-color:#f4eee8;">
+  <div class="attn-item">
+    <div class="attn-num">1</div>
+    <div>
+      <div class="attn-title">Il soggetto esterno non ha diritti successori</div>
+      <div class="attn-text">Senza testamento, riceverebbe solo la donazione già effettuata: <strong>€ 100.118</strong>, pari al 3% del patrimonio. Una tutela parziale, lontana dalla volontà reale del cliente.</div>
+    </div>
+  </div>
+  <div class="attn-item">
+    <div class="attn-num">2</div>
+    <div>
+      <div class="attn-title">Il 43,4% del patrimonio è in immobili indivisibili</div>
+      <div class="attn-text">Senza pianificazione, ogni immobile verrebbe ripartito in quote indivise tra tre eredi, rendendo di fatto impossibile qualsiasi gestione autonoma del bene.</div>
+    </div>
+  </div>
+  <div class="attn-item">
+    <div class="attn-num">3</div>
+    <div>
+      <div class="attn-title">Le imposte immobiliari sarebbero un costo evitabile</div>
+      <div class="attn-text">Senza intervento, ammonterebbero a <strong>€ 7.917 complessivi</strong>, pari a <strong>€ 2.639 per ciascun erede legittimo</strong>. Un costo del tutto evitabile con un'assegnazione pianificata e l'agevolazione prima casa.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SEZIONE 4: Cosa sarebbe successo senza pianificazione -->
+<div class="sec-badge"><div class="sec-num sn-b">4</div><div class="sec-title">Cosa sarebbe successo senza pianificazione</div></div>
+
+<p class="prose">In assenza di testamento, il patrimonio si sarebbe distribuito per successione legittima in tre quote uguali tra coniuge e figli. Il soggetto esterno sarebbe rimasto fuori, con la sola donazione già ricevuta.</p>
+
+<div class="card" style="background-color:#f4eee8;margin-bottom:1rem">
+  <div class="lbl" style="margin-bottom:1rem">Ripartizione legittima — senza pianificazione</div>
+  <div class="row"><div class="rname">Coniuge</div><div class="barw"><div class="barf" style="width:32.3%;background:#378ADD"></div></div><div class="rval">€ 1.074.949</div><div class="rpill pill-n">32,33%</div></div>
+  <div class="row"><div class="rname">Primo figlio</div><div class="barw"><div class="barf" style="width:32.3%;background:#1D9E75"></div></div><div class="rval">€ 1.074.949</div><div class="rpill pill-n">32,33%</div></div>
+  <div class="row"><div class="rname">Secondo figlio</div><div class="barw"><div class="barf" style="width:32.3%;background:#EF9F27"></div></div><div class="rval">€ 1.074.949</div><div class="rpill pill-n">32,33%</div></div>
+  <div class="row"><div class="rname">Soggetto esterno</div><div class="barw"><div class="barf" style="width:3%;background:#D85A30"></div></div><div class="rval" style="color:var(--color-text-tertiary)">€ 100.118</div><div class="rpill pill-n">3,01%</div></div>
+</div>
+
+<p class="prose">Le quote in percentuale sembravano equilibrate ma il vero problema era la frammentazione. Ogni immobile sarebbe stato diviso in tre parti uguali tra i tre eredi, producendo <strong>12 quote indivise su 4 immobili</strong>. Nessun immobile sarebbe stato autonomamente fruibile. Per affittare, vendere o anche solo ristrutturare qualsiasi unità immobiliare, i tre eredi avrebbero dovuto trovare un accordo unanime.</p>
+
+<div class="warn-box">
+  <div class="warn-title">4 immobili × 3 eredi = 12 quote indivise</div>
+  <div class="warn-text">Nessun erede avrebbe avuto il controllo pieno di nessun bene.</div>
+</div>
+
+<div class="card" style="background-color:#f4eee8;">
+  <div class="lbl" style="margin-bottom:.75rem">Come si sarebbero frammentati i quattro immobili</div>
+  <div class="frag-grid">
+    <div class="frag-card">
+      <div class="frag-name" style="display:flex;align-items:center;gap:6px"><span class="dot" style="background:#E24B4A;margin-top:0;flex-shrink:0"></span>Viale Vienna 6</div>
+      <div class="frag-row"><span>Valore totale</span><span class="frag-val">€ 118.125</span></div>
+      <div class="frag-row"><span>Quota per erede</span><span class="frag-val" style="color:#A32D2D">€ 39.375</span></div>
+    </div>
+    <div class="frag-card">
+      <div class="frag-name" style="display:flex;align-items:center;gap:6px"><span class="dot" style="background:#E24B4A;margin-top:0;flex-shrink:0"></span>Viale Gorizia 48, unità 4P</div>
+      <div class="frag-row"><span>Valore totale</span><span class="frag-val">€ 409.836</span></div>
+      <div class="frag-row"><span>Quota per erede</span><span class="frag-val" style="color:#A32D2D">€ 136.612</span></div>
+    </div>
+    <div class="frag-card">
+      <div class="frag-name" style="display:flex;align-items:center;gap:6px"><span class="dot" style="background:#E24B4A;margin-top:0;flex-shrink:0"></span>Viale Gorizia 48, unità 2P</div>
+      <div class="frag-row"><span>Valore totale</span><span class="frag-val">€ 442.984</span></div>
+      <div class="frag-row"><span>Quota per erede</span><span class="frag-val" style="color:#A32D2D">€ 147.662</span></div>
+    </div>
+    <div class="frag-card">
+      <div class="frag-name" style="display:flex;align-items:center;gap:6px"><span class="dot" style="background:#E24B4A;margin-top:0;flex-shrink:0"></span>Viale Gorizia 48, unità 1P</div>
+      <div class="frag-row"><span>Valore totale</span><span class="frag-val">€ 473.119</span></div>
+      <div class="frag-row"><span>Quota per erede</span><span class="frag-val" style="color:#A32D2D">€ 157.707</span></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SEZIONE 5: Le operazioni effettuate -->
+<div class="sec-badge"><div class="sec-num sn-g">5</div><div class="sec-title">Le operazioni effettuate</div></div>
+
+<p class="prose">La pianificazione successoria ha previsto <strong>tre interventi</strong>.</p>
+
+<div class="card">
+  <div class="bitem">
+    <div class="bicon">1</div>
+    <div class="btext"><strong>Assegnazione di ogni immobile a un singolo erede legittimario</strong>, eliminando alla radice qualsiasi forma di comproprietà involontaria.</div>
+  </div>
+  <div class="bitem">
+    <div class="bicon">2</div>
+    <div class="btext"><strong>Conversione di Viale Vienna 6 in polizza assicurativa</strong>, con il soggetto esterno designato come beneficiario — uno strumento che gli consente di ricevere il valore dell'immobile in forma liquida, al di fuori dell'asse ereditario.</div>
+  </div>
+  <div class="bitem" style="margin-bottom:0">
+    <div class="bicon">3</div>
+    <div class="btext"><strong>Applicazione dell'agevolazione prima casa</strong> sugli immobili assegnati agli eredi aventi diritto, riducendo le imposte immobiliari dell'85%.</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SEZIONE 6: Come si è redistribuito il patrimonio -->
+<div class="sec-badge"><div class="sec-num sn-g">6</div><div class="sec-title">Come si è redistribuito il patrimonio</div></div>
+
+<p class="prose">La distribuzione finale è leggermente diversa rispetto allo scenario senza pianificazione: coniuge e figli cedono ciascuno una parte contenuta del proprio valore complessivo per consentire una trasmissione più ordinata e per tutelare il soggetto esterno.</p>
+
+<div class="card" style="background-color:#f4eee8;margin-bottom:1rem">
+  <div class="lbl" style="margin-bottom:.75rem">Confronto per erede — prima e dopo la pianificazione</div>
+  <table class="delta-table">
+    <thead>
+      <tr style="font-size:11px;color:var(--color-text-tertiary)">
+        <td style="padding:4px 8px">Erede</td>
+        <td style="text-align:right;padding:4px 8px">Senza pianif.</td>
+        <td style="text-align:right;padding:4px 8px">Con pianif.</td>
+        <td style="text-align:right;padding:4px 8px">Variazione</td>
+        <td style="text-align:right;padding:4px 8px">Quota di riserva</td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="td-name">Coniuge</td>
+        <td class="td-num"><div>€ 1.074.949</div><div style="font-size:11px;color:var(--color-text-tertiary)">32,33%</div></td>
+        <td class="td-num"><div>€ 1.003.430</div><div style="font-size:11px;color:var(--color-text-tertiary)">30,18%</div></td>
+        <td class="td-delta delta-neg"><div>–€ 71.519</div><div style="font-size:11px">–2,15 pp</div></td>
+        <td style="text-align:right"><span class="rpill pill-g" style="font-size:11px">min. 25% ✓</span></td>
+      </tr>
+      <tr>
+        <td class="td-name">Primo figlio</td>
+        <td class="td-num"><div>€ 1.074.949</div><div style="font-size:11px;color:var(--color-text-tertiary)">32,33%</div></td>
+        <td class="td-num"><div>€ 1.036.578</div><div style="font-size:11px;color:var(--color-text-tertiary)">31,18%</div></td>
+        <td class="td-delta delta-neg"><div>–€ 38.371</div><div style="font-size:11px">–1,15 pp</div></td>
+        <td style="text-align:right"><span class="rpill pill-g" style="font-size:11px">min. 25% ✓</span></td>
+      </tr>
+      <tr>
+        <td class="td-name">Secondo figlio</td>
+        <td class="td-num"><div>€ 1.074.949</div><div style="font-size:11px;color:var(--color-text-tertiary)">32,33%</div></td>
+        <td class="td-num"><div>€ 1.066.713</div><div style="font-size:11px;color:var(--color-text-tertiary)">32,08%</div></td>
+        <td class="td-delta delta-neg"><div>–€ 8.236</div><div style="font-size:11px">–0,25 pp</div></td>
+        <td style="text-align:right"><span class="rpill pill-g" style="font-size:11px">min. 25% ✓</span></td>
+      </tr>
+      <tr>
+        <td class="td-name">Soggetto esterno</td>
+        <td class="td-num"><div>€ 100.118</div><div style="font-size:11px;color:var(--color-text-tertiary)">3,01%</div></td>
+        <td class="td-num"><div>€ 218.243</div><div style="font-size:11px;color:var(--color-text-tertiary)">6,56%</div></td>
+        <td class="td-delta delta-pos"><div>+€ 118.125</div><div style="font-size:11px">+3,55 pp</div></td>
+        <td style="text-align:right"><span class="rpill pill-p" style="font-size:11px">Non legittimario</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="prose" style="margin-top:.75rem;margin-bottom:0;font-size:13px">La quota di riserva minima per ciascun legittimario è pari al 25%. Tutti e tre gli eredi legittimari la superano ampiamente anche dopo la pianificazione.</p>
+</div>
+
+<p class="prose">La struttura immobiliare cambia radicalmente: da quattro immobili condivisi tra tre eredi a tre immobili assegnati integralmente, più un immobile trasformato in liquidità assicurativa per il soggetto esterno.</p>
+
+<div class="card" style="background-color:#f4eee8;">
+  <div class="lbl" style="margin-bottom:1rem">Assegnazione mirata degli immobili</div>
+  <div class="irow"><div class="dot" style="background:#639922;margin-top:14px"></div><div style="flex:1"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div class="iname">Viale Gorizia 48, unità 4P</div><span class="tag tg-b">€ 409.836</span><span class="tag tg-g">→ Coniuge — integralmente</span></div><div class="isub">Proprietà esclusiva. Libertà totale di gestione, locazione o vendita senza dover chiedere il consenso di nessuno.</div></div></div>
+  <div class="irow"><div class="dot" style="background:#639922;margin-top:14px"></div><div style="flex:1"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div class="iname">Viale Gorizia 48, unità 2P</div><span class="tag tg-b">€ 442.984</span><span class="tag tg-g">→ Primo figlio — integralmente</span></div><div class="isub">Un bene interamente suo, da gestire secondo le proprie scelte e i propri tempi.</div></div></div>
+  <div class="irow"><div class="dot" style="background:#639922;margin-top:14px"></div><div style="flex:1"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div class="iname">Viale Gorizia 48, unità 1P</div><span class="tag tg-b">€ 473.119</span><span class="tag tg-g">→ Secondo figlio — integralmente</span></div><div class="isub">Nessuna quota condivisa, nessuna trattativa, nessuna dipendenza dagli altri eredi.</div></div></div>
+  <div class="irow"><div class="dot" style="background:#7F77DD;margin-top:14px"></div><div style="flex:1"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div class="iname">Viale Vienna 6 → polizza</div><span class="tag tg-b">€ 118.125</span><span class="tag tg-p">→ Soggetto esterno — come beneficio assicurativo</span></div><div class="isub">L'immobile viene liquidato e il valore destinato tramite polizza. Insieme alla donazione pregressa (€ 100.118), il soggetto esterno riceve complessivamente € 218.243 — circa il doppio rispetto allo scenario senza pianificazione.</div></div></div>
+</div>
+
+<hr class="divider">
+
+<!-- SEZIONE 7: Il risparmio fiscale -->
+<div class="sec-badge"><div class="sec-num sn-g">7</div><div class="sec-title">Il risparmio fiscale</div></div>
+
+<p class="prose">Questo è uno degli effetti più misurabili della pianificazione. L'imposta di successione rimane a zero, come già era. Ma le imposte immobiliari — che senza intervento sarebbero state un costo certo e evitabile — scendono in modo drastico.</p>
+
+<div class="grid4 blocco-bianco" style="margin-bottom:1rem">
+  <div class="mcard"><div class="mlbl">Riduzione complessiva</div><div class="mval" style="color:#3B6D11">–85%</div><div class="msub">da € 7.917 a € 1.200</div></div>
+  <div class="mcard"><div class="mlbl">Risparmio per erede</div><div class="mval" style="color:#3B6D11">–€ 2.239</div><div class="msub">da € 2.639 a € 400</div></div>
+  <div class="mcard"><div class="mlbl">Risparmio totale</div><div class="mval" style="color:#3B6D11">€ 6.717</div><div class="msub">imposte immobiliari evitate</div></div>
+  <div class="mcard"><div class="mlbl">Imposta di successione</div><div class="mval">€ 0</div><div class="msub">invariata in entrambi gli scenari</div></div>
+</div>
+
+<div class="card" style="background-color:#f4eee8;">
+  <div class="lbl" style="margin-bottom:.75rem">Dettaglio fiscale — confronto</div>
+  <table class="dt">
+    <thead><tr><th>Voce</th><th class="r">Senza pianificazione</th><th class="r">Con pianificazione</th><th class="r">Risparmio</th></tr></thead>
+    <tbody>
+      <tr><td class="strong">Imposta di successione</td><td class="r">€ 0</td><td class="r">€ 0</td><td class="r" style="color:var(--color-text-tertiary)">—</td></tr>
+      <tr><td class="strong">Imposte immobiliari — totale</td><td class="r">€ 7.917</td><td class="r">€ 1.200</td><td class="r" style="color:#3B6D11;font-weight:500">–€ 6.717</td></tr>
+      <tr><td class="strong">Imposte immobiliari — per erede legittimo</td><td class="r">€ 2.639</td><td class="r">€ 400</td><td class="r" style="color:#3B6D11;font-weight:500">–€ 2.239</td></tr>
+    </tbody>
+    <tfoot><tr><td>Riduzione complessiva</td><td class="r"></td><td class="r"></td><td class="r" style="color:#3B6D11">–85%</td></tr></tfoot>
+  </table>
+</div>
+
+<hr class="divider">
+
+<!-- SEZIONE 8: Il valore della simulazione -->
+<div class="sec-badge"><div class="sec-num sn-g">8</div><div class="sec-title">Il valore della simulazione</div></div>
+
+<div class="quote">La simulazione testamentaria ha reso visibile in anticipo ciò che sarebbe accaduto al patrimonio. Il problema non erano le quote — già sostanzialmente equilibrate — ma il modo in cui quei beni sarebbero arrivati agli eredi: frammentati, non fruibili autonomamente, con un carico fiscale superiore al necessario e con la volontà del cliente solo parzialmente realizzata.</div>
+
+<p class="prose">La simulazione ha dimostrato che esisteva un margine di intervento concreto: era possibile ridisegnare la trasmissione del patrimonio senza toccare i diritti di nessuno, eliminare ogni comproprietà, tutelare il soggetto esterno e ridurre le imposte dell'85%.</p>
+
+<div class="versus">
+  <div class="vbad">
+    <div class="vtit vtit-r">Senza pianificazione</div>
+    <div class="vi vi-r">4 immobili divisi in 3 quote ciascuno</div>
+    <div class="vi vi-r">12 quote indivise, nessuna fruibile</div>
+    <div class="vi vi-r">Nessun erede ha autonomia sui beni</div>
+    <div class="vi vi-r">Decisioni bloccate dal disaccordo</div>
+    <div class="vi vi-r">Soggetto esterno: solo € 100.118</div>
+    <div class="vi vi-r">€ 7.917 di imposte immobiliari</div>
+    <div class="vi vi-r">Incertezza → possibili tensioni future</div>
+  </div>
+  <div class="vgood">
+    <div class="vtit vtit-g">Con la pianificazione</div>
+    <div class="vi vi-g">Un immobile intero a testa, in proprietà esclusiva</div>
+    <div class="vi vi-g">Zero quote indivise</div>
+    <div class="vi vi-g">Ogni erede gestisce in piena autonomia</div>
+    <div class="vi vi-g">Nessuna comproprietà involontaria</div>
+    <div class="vi vi-g">Soggetto esterno tutelato: € 218.243</div>
+    <div class="vi vi-g">€ 1.200 di imposte (–85%)</div>
+    <div class="vi vi-g">Scelta consapevole → serenità familiare</div>
+  </div>
+</div>
+
+<p class="prose" style="font-size:13px;color:var(--color-text-tertiary);margin-top:1.5rem;margin-bottom:0">Documento elaborato nell'ambito della consulenza di pianificazione patrimoniale e successoria. Tutti i valori si basano sulle informazioni e sulle stime fornite al momento dell'analisi.</p>
+
+</div>
+</body>
+</html>
